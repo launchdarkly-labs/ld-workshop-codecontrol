@@ -35,19 +35,18 @@ enhanced_loading: null
 
 # Act on the answer
 
-Back in the [LaunchDarkly](#tab-0) tab, open your experiment's **Results** tab. If Personalized's probability to beat control has crossed 90%, its row is highlighted green and LaunchDarkly offers a **Ship it** button. If it's not there yet, let the shoppers vote for another minute (or open the terminal in the [Code Editor](#tab-2) tab and run `python3 /opt/ld/codecontrol/traffic-generator/sabotage.py --target recs` to hurry them along; the clicks it generates are weighted exactly like normal traffic).
-<!-- VERIFY: "Ship it" button appearance and conditions; the Stop → Ship menu flow as the alternative -->
+Back in the [LaunchDarkly](#tab-0) tab, open your experiment's **Results** tab. Once Personalized's **probability to beat Control** has crossed your threshold, the **Key takeaways** box says so in plain words: *Personalized is the winning variation*. If it still says there isn't enough data, let the shoppers vote for another few minutes (or switch to the [Shell](#tab-3) tab and run `python3 /opt/ld/codecontrol/traffic-generator/sabotage.py --target recs` to hurry them along; the burst shoppers click recommendations at the same rates as normal traffic, so they speed the answer up without tilting it).
 
 **Shipping a winner** does two things at once: it stops the iteration, recording Personalized as the winner with your reason, and it changes the flag's default rule to serve Personalized to everyone. Experiment and flag stay in sync because they were never separate things.
 
-1. Click **Ship it** (or click **Stop** and choose **Personalized** from the **Ship** menu).
-2. Enter a **Reason for stopping**:
+1. Click **Stop** at the top of the experiment. A small **Ship** menu lists the variations, with **Personalized** marked **Winning**; click it.
+2. The **Stop experiment** dialog restates the decision ("Personalized has a probability to be best ≥ 90%") and what will happen: 100% of user contexts on the default rule will be served **Personalized**. Enter a **Reason for stopping**:
 
    ```
    Personalized beat Bestsellers on recommendation engagement with >90% probability.
    ```
 
-3. Click **Stop experiment**.
+3. Type `test` in the environment confirmation box (LaunchDarkly asks you to confirm the environment name before changing a flag this way), then click **Stop experiment**.
 
 ![Shipping the winner](../assets/itr-06-ship-it.png)
 
@@ -55,7 +54,7 @@ Back in the [LaunchDarkly](#tab-0) tab, open your experiment's **Results** tab. 
 
 1. Open the **recommendations-strategy** flag's **Targeting** tab. The default rule serves **Personalized**. The experiment's allocation is gone; this is an ordinary flag again, with a decision behind it.
 2. In the [ToggleWear](#tab-1) tab, refresh and click a few product cards. The carousel follows you now, for everyone.
-3. Back on the experiment, the **Results** tab is frozen at the moment you stopped, with the winner recorded. Six months from now, when someone asks why the carousel works this way, the answer is a link, not a memory.
+3. Back on the experiment, the header reads **Stopped**, the summary names the **shipped variation**, and the **Results** tab is frozen at the moment you stopped. Six months from now, when someone asks why the carousel works this way, the answer is a link, not a memory.
 
 # Why this beats the alternative
 

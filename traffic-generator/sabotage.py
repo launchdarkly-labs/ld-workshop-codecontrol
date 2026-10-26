@@ -15,7 +15,10 @@ Two targets:
                  Rollout Tote — the product with no category that the
                  personalized strategy throws on. This is what trips the
                  error-rate guard and the adaptive trigger in the
-                 Observability track.
+                 Observability track. Shoppers who get a carousel also click
+                 it at the normal per-strategy engagement rates, so in the
+                 Iterate track the burst speeds the experiment up without
+                 skewing it.
 
 Run it from the workstation while a guarded rollout is monitoring (or an
 adaptive trigger is armed):
@@ -72,17 +75,43 @@ PRODUCT_IDS = [
 ]
 
 
+# Same engagement weights as the normal traffic generator (and the same env
+# knobs), so a burst in the Iterate track votes exactly like organic shoppers
+# instead of diluting the experiment with shoppers who never click.
+ENGAGE = {
+    "bestsellers": float(os.getenv("TRAFFIC_ENGAGE_BESTSELLERS", "0.25")),
+    "personalized": float(os.getenv("TRAFFIC_ENGAGE_PERSONALIZED", "0.45")),
+}
+
+
 def one_recs() -> None:
     visitor = f"burst-{random.randrange(10**9):09d}"
+    tier = random.choice(["free", "premium"])
     viewed = "rollout-tote" if random.random() < 0.5 else random.choice(PRODUCT_IDS)
     url = (f"{APP_URL}/recommendations?user_key={visitor}"
-           f"&user_tier={random.choice(['free', 'premium'])}&viewed={viewed}")
+           f"&user_tier={tier}&viewed={viewed}")
     try:
         with urllib.request.urlopen(url, timeout=10) as res:
-            res.read()
+            data = json.load(res)
     except urllib.error.HTTPError:
         # 500 = the personalized bug firing. That's the point; keep going.
-        pass
+        return
+    # A burst shopper clicks a recommendation as often as a normal one would,
+    # so the recs-engagement metric sees the same per-strategy rates.
+    items = data.get("items") or []
+    strategy = data.get("strategy")
+    if items and random.random() < ENGAGE.get(strategy, 0.0):
+        req = urllib.request.Request(
+            f"{APP_URL}/recommendations/click",
+            data=json.dumps({
+                "user_key": visitor, "user_tier": tier,
+                "product_id": random.choice(items)["id"],
+            }).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=10) as res:
+            res.read()
 
 
 def main() -> None:

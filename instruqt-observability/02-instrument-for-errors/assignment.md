@@ -81,7 +81,7 @@ Open the [Code Editor](#tab-2) tab and open `server.py`.
 
 2. Save the file. The server reloads; give it a few seconds, since the plugin has some OpenTelemetry machinery to start.
 
-That one plugin does a lot. It instruments the web framework so every request becomes a trace, it records any exception that escapes a request handler, and every `variation()` call you already make stamps the current trace with the flag and the variation served. You didn't add a single `try`/`except`. (If you ever want to report an error you caught yourself, that's `observe.record_exception(e)`.)
+That one plugin does a lot. It instruments the web framework so every request becomes a trace, and every `variation()` call you already make stamps the current trace with the flag and the variation served. Reporting an error is one call, `observe.record_exception(e)`, and ToggleWear already makes it: search `server.py` for `_record_exception` and you'll find the recommendations endpoint handing any exception from the strategy code to the plugin before failing the request. Until you pasted the plugin in, that call was a no-op. Now it isn't.
 
 # Instrument the browser
 
@@ -137,17 +137,11 @@ Still in the [Code Editor](#tab-2), open `static/app.js`.
 
    function onTierChanged() {
      if (ldClient) {
-       ldClient.identify(ldContext()).then(() => {
-         ottoEnabled = ldClient.boolVariation('release-otto', false);
-         applyOttoVisibility();
-         ldClient.variation('recommendations-strategy', 'bestsellers');
-       });
+       ldClient.identify(ldContext()).then(refresh);
      }
    }
    // ─── End LaunchDarkly client SDK paste block ──────────────────────────────
    ```
-
-   <!-- VERIFY: the browser plugin accepts `serviceName` and `tracingOrigins` under these option names (docs show tracingOrigins; serviceName is inferred from the "Versioning sessions and errors" doc) -->
 
 2. Save the file, then refresh the [ToggleWear](#tab-1) tab so the new code loads. Nothing visible changes. Your session is now being recorded.
 
@@ -157,9 +151,8 @@ The `privacySetting` line deserves a second look. Session replay defaults to `st
 
 Now the release. Go to the [LaunchDarkly](#tab-0) tab and open the **recommendations-strategy** flag.
 
-1. Edit the **default rule**, which serves **Bestsellers**.
-2. Change it to serve **Personalized** and click **Review and save**.
-   <!-- VERIFY: save flow label; whether the Serve menu offers a plain variation alongside the rollout options on the default rule -->
+1. Click the **default rule**'s **Edit** button. It serves **Bestsellers**.
+2. Open its **Serve** dropdown and pick **Personalized** (the plain variation, at the top of the list, above the rollout strategies). Click **Review and save**, then **Save**.
 
 That's a plain variation change: no ramp, no guard, everyone at once. It's exactly how you shipped things before this workshop, and that's deliberate. Hold the thought.
 
@@ -177,10 +170,9 @@ You're not alone in there, either: the synthetic shoppers from the Release track
 
 # See it
 
-Back in the [LaunchDarkly](#tab-0) tab, open the **Telemetry** section in the left sidebar and click **Errors**.
-<!-- VERIFY: sidebar section name ("Telemetry") and the Errors list location in the current navigation -->
+Back in the [LaunchDarkly](#tab-0) tab, expand **Telemetry** in the left sidebar and click **Errors**. Set the time picker at the top to **Last 15 minutes** so the list isn't dominated by history.
 
-Within a minute or so, a new error appears: a `KeyError: 'category'` from the `togglewear` service. Click it. You'll see how many times it has occurred, how many users it affected, the first and last time it was seen, and under **Instances**, the Python stack trace pointing at the exact line in `_recommend_personalized`.
+Within a minute or two, a new error appears, titled **'category'** (the message of the `KeyError`). Click it. The detail page shows the **Instance error body**, the **Instance metadata** (environment `Test`, service `togglewear`, and a long list of custom attributes, including the flag evaluation), a **Stacktrace** with the actual source lines pointing at `viewed["category"]` in `_recommend_personalized`, and, in the sidebar, first seen, last seen and users impacted.
 
 ![The first error arrives](../assets/obs-02-first-error.png)
 

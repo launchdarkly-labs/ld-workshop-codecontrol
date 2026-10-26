@@ -62,32 +62,31 @@ Now feed it. In the [ToggleWear](#tab-1) tab, click two or three items in the **
 
 # Create the metric
 
-Go to the [LaunchDarkly](#tab-0) tab and open **Metrics** in the left sidebar.
-<!-- VERIFY: Metrics lives under a "Data" section in the current sidebar -->
+Go to the [LaunchDarkly](#tab-0) tab and, under **Data** in the left sidebar, open **Metrics**.
 
-1. Click **Create metric**.
-2. Leave the event source on **LaunchDarkly hosted** and choose the event kind **Custom**.
-3. Click into **Event key**. Recently received events appear; pick `recs-engagement` (or type it). If it's listed, your paste is working.
+1. Click **Create metric**. A dialog opens.
+2. Leave **Define metric using** on **LaunchDarkly hosted** and **Event kind** on **Custom**.
+3. Click into **Event key** and start typing
 
    ```
    recs-engagement
    ```
 
-4. In the metric definition, choose **Occurrence (Percent)**: the percentage of users who sent the event at least once. Leave the analysis unit on **user** and the success criterion on **higher is better**. More clicks is good.
-   <!-- VERIFY: exact labels in the metric-definition builder (Occurrence (Percent), analysis unit picker, higher/lower is better) -->
-5. Name it:
+   The event you just wired shows up in the suggestions ("Seen less than a minute ago"); pick it. The **Preview event data** table fills with the clicks arriving, one row per shopper, and the health check badge at the bottom turns **Healthy**. If the suggestion doesn't appear, your paste isn't sending yet.
+
+4. Under **Metric definition**, change the aggregation from **Count** to **Occurrence (Percent)**. The definition now reads *Percent of user units that sent the event where higher is better*: the percentage of users who sent the event at least once, per **user**, more is better. Leave it exactly like that. More clicks is good.
+5. For **Metric name**, enter:
 
    ```
    Recs engagement
    ```
 
-   LaunchDarkly derives the metric key from the name (`recs-engagement`). The event key and the metric key happen to match here, but they're different things: the event key is what your code sends; the metric key is what the API calls the definition.
-   <!-- VERIFY: the generated key for this name, and whether the key is editable in the dialog -->
+   LaunchDarkly derives the **Metric key** from the name (`recs-engagement`). The event key and the metric key happen to match here, but they're different things: the event key is what your code sends; the metric key is what the API calls the definition.
 6. Click **Create**.
 
 ![Creating the engagement metric](../assets/itr-02-create-metric.png)
 
-Open the new metric. Its **Events** or activity view shows the `recs-engagement` events arriving, each tagged with a shopper. Nothing is being compared yet; there's no experiment. But the raw material is flowing.
+You land on the new metric's **Details** page: event key, the definition you just chose, metric type **Binary**, and *Units without events: included with a value of 0* (a shopper who never clicks counts as a no, which is what makes it a percentage). **Explore event** shows the raw `recs-engagement` events arriving, each tagged with a shopper. Nothing is being compared yet; there's no experiment. But the raw material is flowing.
 
 # Why "percent of users" and not "number of clicks"
 

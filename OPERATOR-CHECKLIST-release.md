@@ -6,6 +6,10 @@ This checklist is the verification plan to run **after** Claude Code authors the
 
 ---
 
+> **Status (2026-10-26):** the whole Release track was played end to end as a learner, with every LaunchDarkly UI step clicked directly in the sandbox project, every paste applied, every Check passed and every quiz answered. The UI-specific steps in every `assignment.md` were rewritten to match the live product and all `VERIFY` markers were resolved; the `assets/*.png` placeholders were replaced with real screenshots from that play. Findings, fixes and timings are in `DECISIONS.md` under "Full human-style play of all three tracks" (2026-10-26). The items below remain useful as a regression checklist for future UI drift; treat them as verified as of that date unless noted inline.
+
+---
+
 ## Cross-cutting items
 
 - [ ] **Live-fire end-to-end smoke test** against a fresh sandbox: bootstrap → click through every challenge → solve every challenge → confirm every check passes. Time each challenge against the ~2h presenter / ~1h self-paced budgets.

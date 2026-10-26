@@ -122,6 +122,12 @@ terraform init -input=false
 terraform apply -auto-approve
 python3 "$TF/lib/patch_block.py" "$APP/server.py" "LaunchDarkly recommendations" "$TF/observability-baseline/pastes/server-recommendations.py"
 
+# ── 5b. Synthetic shoppers browse the carousel from the first challenge on
+# (the recap tells the learner they're there). 02's setup re-applies the same
+# profile; traffic.sh is idempotent.
+step "starting carousel traffic"
+bash "$TF/lib/traffic.sh" recs
+
 # ── 6. Restart the ToggleWear service with the fresh .env and pastes.
 # Explicit stop/start: uvicorn's --reload only watches source files, so .env
 # changes need a real restart.

@@ -55,18 +55,15 @@ Head to the [LaunchDarkly](#tab-0) tab. You're in your own sandbox project, crea
    ```
 
 4. LaunchDarkly generates the key `release-otto` from the name. **The key must be exactly `release-otto`** — the app's code will evaluate the flag by this key. If it shows anything else, fix it now; the key can't change after creation.
-   <!-- VERIFY: key auto-generation produces "release-otto" from "Release Otto" in the current create-flag dialog -->
 5. For the description, enter:
 
    ```
    Gates Otto, the ToggleWear chat widget.
    ```
 
-6. Under flag type or configuration, keep the **Boolean** flag with two variations, `true` and `false`.
-   <!-- VERIFY: current create-flag dialog layout — template picker vs. flag type section, and the default variation setup -->
-7. Make sure the **SDKs using Client-side ID** checkbox is checked. Otto's show/hide logic runs in the browser, and client-side SDKs can only see flags with this enabled. New projects usually have it on by default — confirm rather than assume.
-   <!-- VERIFY: exact label and location of the client-side availability checkbox in the create dialog; whether it is checked by default in this account -->
-8. Click **Create flag**.
+6. Under **Variations**, leave the type on **Boolean** with its two variations, `true` and `false`. Below them the dialog spells out the defaults: serve `false` when the flag is off, and `true` when it's on. Keep that too; "off means hidden" is what makes the flag safe.
+7. In the row of controls at the bottom of the dialog, click **All SDKs**. A small **SDK availability** panel opens. Make sure **Available on client-side SDKs** is checked (it is by default in a new project), then click away to close it. Otto's show/hide logic runs in the browser, and client-side SDKs can only see flags with this enabled.
+8. Click **Create**.
 
 ![The create-flag dialog](../assets/rel-02-create-flag.png)
 

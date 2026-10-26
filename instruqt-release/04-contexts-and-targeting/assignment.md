@@ -97,10 +97,9 @@ Open the [Code Editor](#tab-2) tab.
 
    function onTierChanged() {
      if (ldClient) {
-       ldClient.identify(ldContext()).then(() => {
-         ottoEnabled = ldClient.boolVariation('release-otto', false);
-         applyOttoVisibility();
-       });
+       // identify() re-evaluates every flag for the new context; refresh()
+       // then re-renders everything flag-driven, exactly like a flag change.
+       ldClient.identify(ldContext()).then(refresh);
      }
    }
    // ─── End LaunchDarkly client SDK paste block ──────────────────────────────
@@ -112,25 +111,23 @@ Open the [Code Editor](#tab-2) tab.
 
 Go to the [LaunchDarkly](#tab-0) tab and open the **release-otto** flag's targeting view.
 
-1. Add a new targeting rule.
-   <!-- VERIFY: current control for adding a rule on the Targeting tab — "+ Add rule" button and whether it offers rule-type choices (e.g. "Build a custom rule") -->
-2. Build the condition: context kind **user**, attribute
+1. Click **+ Add rule** (just under the flag's On/Off row) and choose **Build a custom rule**. An empty rule appears with an **IF** condition to fill in.
+2. Build the condition. Leave **Context kind** on **user**. In **Attribute**, type
 
    ```
    tier
    ```
 
-   operator **is one of**, value
+   and press Enter (it's a new attribute, so it won't be in the suggestions yet; typing it is fine). Leave **Operator** on **is one of**. In **Values**, type
 
    ```
    beta
    ```
 
-   <!-- VERIFY: attribute entry accepts a free-typed attribute name; operator label is "is one of" -->
-3. Set the rule to serve **true**.
-4. Now the important part: change the **default rule** (what's served when no rule matches) to serve **false**. Without this, non-beta users still get Otto and your rule means nothing.
-   <!-- VERIFY: current label/placement of the default rule / fallthrough on the Targeting tab -->
-5. Click **Review and save**.
+   and press Enter.
+3. In the rule's **Serve** dropdown, pick **true**.
+4. Now the important part: scroll to the **Default rule** (what's served when no rule matches), click its **Edit** button, and change **Serve** to **false**. Without this, non-beta users still get Otto and your rule means nothing.
+5. Click **Review and save**, then **Save** in the dialog.
 
 ![The rule builder](../assets/rel-04-rule-builder.png)
 

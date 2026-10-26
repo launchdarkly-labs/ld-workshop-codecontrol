@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Optional
 
 from dotenv import load_dotenv
-from fastapi import FastAPI
+import fastapi
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 from fastapi.staticfiles import StaticFiles
@@ -181,7 +181,13 @@ def _recommend_personalized(viewed_id: Optional[str]) -> list[dict]:
 _turns: dict[str, int] = defaultdict(int)
 _state_lock = threading.Lock()
 
-app = FastAPI(title="ToggleWear")
+# Looked up through the module on purpose (fastapi.FastAPI, not a name
+# imported at the top): the Observability track's plugin instruments FastAPI by
+# swapping the class on the fastapi module, and a name bound before the paste
+# ran would keep the un-instrumented original. The pasted block sits above
+# this line, so this picks up the instrumented class when the plugin is present
+# and the plain one when it isn't.
+app = fastapi.FastAPI(title="ToggleWear")
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
@@ -210,6 +216,14 @@ class RecClickRequest(BaseModel):
 @app.get("/")
 def index():
     return FileResponse(STATIC_DIR / "index.html")
+
+
+def _record_exception(exc: BaseException) -> None:
+    """Report an exception to LaunchDarkly observability if the plugin is
+    wired (the Observability track's SDK-setup paste); a no-op otherwise."""
+    observe = sys.modules.get("ldobserve.observe")
+    if observe is not None and observe.is_initialized():
+        observe.record_exception(exc)
 
 
 @app.get("/healthz")
@@ -243,13 +257,25 @@ def recommendations(user_key: str = "anonymous", user_tier: str = "free",
     # ─────────────────────────────────────────────────────────────────────
     # LaunchDarkly recommendations paste block — the Observability and
     # Iterate tracks replace this stub with a real flag evaluation that
-    # picks the strategy per visitor.
+    # picks the strategy per visitor. Until then the carousel hasn't
+    # shipped: no strategy, no items, and the frontend hides the section.
     # ─────────────────────────────────────────────────────────────────────
-    strategy = "bestsellers"
+    strategy = None
     # ─── End LaunchDarkly recommendations paste block ─────────────────────
 
+    if strategy is None:
+        return {"strategy": None, "items": []}
     if strategy == "personalized":
-        items = _recommend_personalized(viewed)
+        try:
+            items = _recommend_personalized(viewed)
+        except Exception as exc:
+            # Hand the exception to the observability plugin (once the
+            # Observability track has wired it) so it reaches LaunchDarkly on
+            # the same trace as the flag evaluation above, then fail the
+            # request exactly as before: a 500, and the storefront hides the
+            # carousel.
+            _record_exception(exc)
+            raise
     else:
         items = _recommend_bestsellers()
     log.info("recommendations user=%s tier=%s strategy=%s viewed=%s",

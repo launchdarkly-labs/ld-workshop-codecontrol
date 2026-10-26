@@ -143,8 +143,7 @@ Note the `change` listener: when any flag changes in LaunchDarkly, every open br
 
 1. Open the [ToggleWear](#tab-1) tab and refresh it. No Otto: the flag is off, and off means hidden.
 2. Go to the [LaunchDarkly](#tab-0) tab and open the **release-otto** flag.
-3. Flip the flag's toggle to **On** and click **Review and save**.
-   <!-- VERIFY: current save flow — "Review and save" vs "Save changes", and any confirmation dialog -->
+3. Flip the **Flag is Off** toggle to **On**. The default rule appears below it, serving `true`. Click **Review and save**, and in the **Save changes** dialog that summarizes the change, click **Save**. (Every targeting change in LaunchDarkly goes through this review step; you'll see it a lot.)
 4. Go back to the [ToggleWear](#tab-1) tab and watch the bottom-right corner. Within a few seconds, **Chat with Otto** appears, no page refresh needed.
 
 ![Otto appears on the storefront](../assets/rel-03-otto-appears.png)

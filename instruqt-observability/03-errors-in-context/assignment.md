@@ -44,12 +44,11 @@ This lab is about looking, not building. There's nothing to paste.
 
 # The flag's own monitoring view
 
-In the [LaunchDarkly](#tab-0) tab, open the **recommendations-strategy** flag and click its **Monitoring** tab.
-<!-- VERIFY: tab name "Monitoring" on the flag page and the chart selector (Errors / Logs / Traces / Sessions) -->
+In the [LaunchDarkly](#tab-0) tab, open the **recommendations-strategy** flag and click its **Monitoring** tab. A row of views sits under the environment selector: **Flag history**, **Releases**, **Errors**, **Logs**, **Traces**, **Sessions**.
 
-1. Select the **Errors** chart. The chart shows error volume over time, **grouped by flag variation**. Hover a bar: every occurrence of `KeyError: 'category'` sits under **Personalized**. Bestsellers has none.
-2. Below the chart, click the error itself. Expand **Instance metadata** and look for the `feature_flag` attributes: the flag key, the context key of the shopper who hit it, and `result.value: personalized`.
-3. Now select the **Logs** chart. The server's own log lines (`recommendations user=... strategy=personalized viewed=rollout-tote`) are here too, grouped the same way. You didn't add logging; the plugin captured the app's existing `log.info` calls.
+1. Select **Errors**. The chart shows error volume over time, **coloured by flag variation**, with the flag's own changes marked along the top. Every bar of **'category'** errors is Personalized-coloured; Bestsellers has none. The table below lists the error (Event `'category'`, Type `KeyError`, State `Open`).
+2. Click the error to open it. Under **Instance metadata**, click **Show custom attributes** and look for the `feature_flag` ones: the flag key, the context key of the shopper who hit it, and `feature_flag.result.value: "personalized"`.
+3. Back on the Monitoring tab, select **Logs**. The server's own log lines (`recommendations user=... strategy=personalized viewed=rollout-tote`) are here too, grouped the same way. You didn't add logging; the plugin captured the app's existing `log.info` calls. (**Traces** is worth a glance as well: each `GET /recommendations` request is a trace, and the failed ones are flagged red.)
 
 ![Errors grouped by variation](../assets/obs-03-errors-by-variation.png)
 
@@ -59,11 +58,9 @@ Pause on what this view is telling you. If the question were "did the Personaliz
 
 Charts show you that it broke. Session replay shows you *what the shopper saw* when it broke.
 
-1. Still on the **Monitoring** tab, select the **Sessions** chart. Sessions are grouped by variation like everything else; yours is one of the recent ones under **Personalized**.
-   <!-- VERIFY: recording-to-visible latency for sessions; whether the learner's session appears under the flag's Sessions chart with server-side + client-side evaluation in place -->
-2. Click your session to open the replay and press **Play**. Watch yourself click the Rollout Tote and watch the carousel vanish. Scrub back and forth; use the speed control if you're impatient.
-3. Open the **Flags** subsection beside the replay. It lists every flag this session evaluated and the variation served, including `recommendations-strategy: personalized`. Open **Traces** and you'll find the failed `/recommendations` request, linked to the server-side trace that carries the exception.
-   <!-- VERIFY: subsection names (General / Logs / Traces / Flags / Performance) and that the frontend fetch links to the backend trace via tracingOrigins -->
+1. Still on the **Monitoring** tab, select **Sessions**. Sessions are grouped by variation like everything else, and the table lists each one with its user key and browser. Yours is the Chrome session from a few minutes ago (sessions show up a minute or so after they're recorded).
+2. Hover your session's row and click **View session replay**. The replay opens in a panel and starts playing at 4x. Watch yourself click the Rollout Tote and watch the carousel vanish. Scrub back and forth, or slow it down with the speed control.
+3. Beside the player, open **Flag Evaluations**. It lists every flag this session evaluated, the value served and when: `recommendations-strategy` starts at `"bestsellers"` and switches to `"personalized"` the moment you saved the flag. Open **Traces** and you'll find the `/recommendations` requests this session made, including the failed ones.
 
 ![Replaying the moment the carousel vanished](../assets/obs-03-session-replay.png)
 

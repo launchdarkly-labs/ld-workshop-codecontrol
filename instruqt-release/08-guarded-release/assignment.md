@@ -62,29 +62,24 @@ The synthetic shoppers from the last lab are still chatting away, so both variat
 
 In the [LaunchDarkly](#tab-0) tab, open **otto-style**'s targeting view.
 
-1. Edit the **default rule**, which serves **Concise Otto**, and change the served variation to **Chatty Otto**.
-2. In the **Serve** menu, choose **Guarded rollout**.
-   <!-- VERIFY: guarded rollout is offered when changing the served variation on the default rule, per the "when you make a change to a variation" path in the docs -->
-3. Wait for the **health check** to pass — it confirms flag evaluations and metric events are flowing.
-   <!-- VERIFY: the health check panel's appearance and how long it typically takes with lab traffic -->
-4. Under metrics to monitor, add **Otto response latency**.
-5. Check the **Automatic rollback** box for the metric. This is the whole point — without it, a regression only *notifies* you.
-6. Leave **Target by** on **user**, and set the **rollout duration** to the shortest schedule offered so the whole drama fits in this lab.
-   <!-- VERIFY: default and minimum rollout durations; capture the stage schedule shown for the prose -->
-7. Click **Review and save**.
+1. Click the **default rule**'s **Edit** button. It serves **Concise Otto**.
+2. Open its **Serve** dropdown and choose **Guarded rollout**. The panel that unfolds already shows a **Healthy** badge (evaluations are flowing) and has picked the *other* variation, **Chatty Otto**, as the **Target variation** — the one being released.
+3. Under **Metrics to monitor**, click **Select metrics or metric groups**. In the picker, type `Otto` in the search box, click **Otto response latency**, then click **Done**. (Notice it says "Seen less than a minute ago": the `track()` events are already arriving.)
+4. The metric now sits in a small table with an **Auto rollback** column. Check its **Automatic rollback** box. This is the whole point — without it, a regression only *notifies* you.
+5. Leave **Target by** on **user**. Change **Rollout duration** from the default **24 hours** to **1 hour**, the shortest preset; that's four 15-minute steps (5%, 10%, 25%, 50%) before 100%. You won't wait that long: the guard decides as soon as the data does.
+6. Click **Review and save**, then **Save**.
 
 ![Configuring the guarded rollout](../assets/rel-08-guarded-config.png)
 
 # Watch the guard work
 
-The flag's page now shows the rollout monitoring: the share of traffic on Chatty Otto, samples collected, and the latency difference between variations building up.
-<!-- VERIFY: what the monitoring view shows mid-rollout — chart, regression threshold line, sample counts -->
+A **Release phase 1 of 1 — Monitoring Default rule for regressions…** banner now sits at the top of the flag, with the step ladder and a countdown to the next step. Click **View details** to open the rollout's monitoring view: how many unique users have been served **Chatty Otto** so far, the **Otto response latency** tile charting the *difference* between Chatty and Concise (with its confidence interval), and the verdict line, which starts at "Not enough data" and moves to "No regressions detected so far" once the minimum sample is in.
 
 ![Monitoring the rollout](../assets/rel-08-monitoring.png)
 
 While you wait, chat with Otto in the [ToggleWear](#tab-1) tab — if your session landed in the rollout, you'll notice he's gotten wordy, and a beat slower.
 
-Detection needs samples, and lab traffic is modest. If you're presenting (or impatient), open the terminal in the [Code Editor](#tab-2) tab and turn up the crowd:
+Detection needs samples, and lab traffic is modest. If you're presenting (or impatient), switch to the [Shell](#tab-3) tab and turn up the crowd:
 
 ```bash
 python3 /opt/ld/codecontrol/traffic-generator/sabotage.py

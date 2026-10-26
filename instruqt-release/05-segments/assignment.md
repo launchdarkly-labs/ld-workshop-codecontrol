@@ -54,23 +54,22 @@ Go to the [LaunchDarkly](#tab-0) tab.
    Beta Testers
    ```
 
-4. The key should read `beta-testers` — fix it if not.
-5. If asked for a segment type, choose the standard rule-based segment.
-   <!-- VERIFY: whether the create-segment dialog asks for a type (rule-based vs synced/big segment) in this account -->
-6. Create the segment, then add a rule to it: context kind **user**, attribute
+   The dialog has two steps. Step 1 asks for the segment kind: choose **Rule-based segments** (the other kinds are lists of specific contexts and third-party syncs). Step 2 asks for details.
+4. The key should read `beta-testers` — fix it if not. Add a description if you like, then click **Save segment**.
+5. You land on the segment's targeting page with an empty **Rule 1** already open. Fill it in: leave **Context kind** on **user**, in **Attribute** choose
 
    ```
    tier
    ```
 
-   operator **is one of**, value
+   leave **Operator** on **is one of**, and in **Values** type
 
    ```
    beta
    ```
 
-7. Save the segment.
-   <!-- VERIFY: rule-editing flow on the segment page — inline builder vs edit mode, and the save button label -->
+   and press Enter. Leave **THEN include all targets** as it is.
+6. Click **Save changes**, then **Save** in the confirmation dialog.
 
 ![The Beta Testers segment](../assets/rel-05-segment.png)
 
@@ -78,11 +77,14 @@ Go to the [LaunchDarkly](#tab-0) tab.
 
 Now the swap. Open the **release-otto** flag's targeting view.
 
-1. Edit the targeting rule you built last lab.
-2. Replace its condition: instead of matching on the `tier` attribute, make the rule match contexts that are **in** the segment **Beta Testers**.
-   <!-- VERIFY: how the rule builder expresses segment match — a "Segment" option in the attribute/operator picker vs a separate rule type -->
-3. The rule still serves **true**, and the default rule still serves **false**. Leave both alone.
-4. Click **Review and save**.
+A segment rule is its own kind of rule in LaunchDarkly, so you'll swap the old rule for a new one rather than edit it in place.
+
+1. On **Rule 1** (your `tier is one of beta` rule), open the **⋮** menu and choose **Delete rule**.
+2. Click **+ Add rule** and choose **Target segments**. The new rule reads **IF Context is in** with a **Segments** picker; choose **Beta Testers**.
+3. In the rule's **Serve** dropdown, pick **true**. The default rule still serves **false**; leave it alone.
+4. Click **Review and save**, then **Save**.
+
+(That **⋮** menu also has **Convert to segment**, which builds a segment straight out of a rule's conditions. Handy once you know what a segment is, which is now.)
 
 ![The segment-based rule](../assets/rel-05-segment-rule.png)
 

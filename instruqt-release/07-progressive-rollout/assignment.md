@@ -46,28 +46,26 @@ One more thing changed: your shop now has traffic. We've turned on a stream of s
 
 Go to the [LaunchDarkly](#tab-0) tab and open **release-otto**'s targeting view. The beta rule stays exactly as it is — beta testers keep Otto no matter what. The ramp happens on the **default rule**, which currently serves `false` to everyone else.
 
-1. Edit the default rule and open its **Serve** menu.
-2. Choose **Progressive rollout**.
-   <!-- VERIFY: "Progressive rollout" appears in the fallthrough/default rule's Serve menu, not only on custom rules -->
+1. Click the default rule's **Edit** button and open its **Serve** dropdown. Alongside the plain variations you'll see the release strategies: **Manual percentage**, **Progressive rollout**, **Guarded rollout**, and **Experiment**.
+2. Choose **Progressive rollout**. A panel unfolds with a green **Healthy** badge (LaunchDarkly has confirmed the flag is receiving evaluations), the **Target variation** `true`, and the schedule.
 3. Leave **Target by** on the **user** context kind.
-4. LaunchDarkly shows a default schedule of stages. For the lab, shorten it so you can watch the whole ramp — set the stages to roughly:
+4. The default schedule is built for real life: four steps of **5%, 10%, 25% and 50%, each for 6 hours**, then 100%, a full day in total. For the lab, keep the percentages and shorten every step: change each **for** field to **1** and its unit from **hours** to **minutes**. The **Total duration** at the bottom should now read **4 minutes**.
 
    | Serve `true` to | For |
    |---|---|
+   | 5% | 1 minute |
    | 10% | 1 minute |
    | 25% | 1 minute |
    | 50% | 1 minute |
    | then 100% | — |
 
-   <!-- VERIFY: the stage editor's exact shape (add/remove stages, percentage and duration fields) and the default schedule values — capture the defaults for the prose -->
-5. Click **Review and save**.
+5. Click **Review and save**. The dialog summarizes it as "Start release on default rule … 5 steps"; click **Save**.
 
 ![Configuring the progressive rollout](../assets/rel-07-progressive-config.png)
 
 # Watch it ramp
 
-Stay on the flag's targeting view. The default rule now shows the rollout progressing — which stage it's in and the percentage currently receiving `true`.
-<!-- VERIFY: where rollout progress is displayed on the targeting view and what it looks like mid-ramp -->
+Stay on the flag's targeting view. The default rule is now wrapped in a **Release** banner ("progressively roll out from false to true by user") and tagged **In progress**. Under **Rollout**, the current step is highlighted with the split it's serving (`5% true · 95% false`) and the time the next step is due; the remaining steps are listed below it.
 
 ![The ramp in progress](../assets/rel-07-ramp-progress.png)
 

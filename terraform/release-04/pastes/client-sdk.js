@@ -31,6 +31,8 @@ async function initLaunchDarkly() {
 
 function onTierChanged() {
   if (ldClient) {
+    // identify() re-evaluates every flag for the new context; refresh()
+    // then re-renders everything flag-driven, exactly like a flag change.
     ldClient.identify(ldContext()).then(refresh);
   }
 }

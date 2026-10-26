@@ -44,8 +44,7 @@ Our hypothesis: *Personalized recommendations will increase the share of shopper
 
 In the [LaunchDarkly](#tab-0) tab, open **Experiments** in the left sidebar.
 
-1. Click **Create** and choose **Experiment**.
-   <!-- VERIFY: the Create button's menu (Experiment / Multi-armed bandit / Holdout) and dialog field names -->
+1. Click **Create experiment**. A short dialog asks for a name and a hypothesis.
 2. Name it:
 
    ```
@@ -58,36 +57,32 @@ In the [LaunchDarkly](#tab-0) tab, open **Experiments** in the left sidebar.
    Personalized recommendations will increase the share of shoppers who click a recommended item compared to Bestsellers.
    ```
 
-4. Click **Create experiment**. The experiment's **Design** tab opens. Work through its sections:
+4. Click **Create experiment**. The experiment's **Design** tab opens, with a banner listing what's still required: **Flag**, **Treatments**, **Primary metric or funnel group**. Work through the sections:
 
 **Variations and audience targeting**
 
-5. Leave the assignment method on **LaunchDarkly flag or config** and choose the flag **recommendations-strategy**.
-6. For the **Targeting rule**, choose the **default rule**. It's the only rule the flag has, so every shopper is eligible.
-7. **Randomize by**: **user**. This must match the metric's analysis unit, and it does.
+5. Leave **Assignment method** on **LaunchDarkly flag or config**. Under **Flag or config**, click **Find a flag or config by name or key**, type `recommendations-strategy` and pick **Recommendations Strategy**.
+6. Picking the flag fills in the rest of this section: **Targeting rule** is the **Default Rule** ("your flag has no other rules", so every shopper is eligible) and **Randomize by** is **user**. That has to match the metric's analysis unit, and it does.
 
 **Audience allocation**
 
-8. For the **Variation served to contexts outside this experiment**, choose **Bestsellers**. Nobody is outside it (you'll include everyone), but the safe default is the right answer anyway.
-9. Include **100%** of contexts in the experiment.
-10. Leave **Disable reshuffling** checked. Once a shopper is assigned a variation, they keep it.
-    <!-- VERIFY: default state of the reshuffling checkbox and its label -->
+7. **Variation served to user contexts outside this experiment** is already **Bestsellers**. Nobody is outside it (you'll include everyone), but the safe default is the right answer anyway.
+8. **Percent of user contexts in this experiment**: **100%**.
+9. **Disable reshuffling** is checked by default. Leave it: once a shopper is assigned a variation, they keep it.
 
 **Variations split**
 
-11. Click **Edit** and **Split equally**: 50% Bestsellers, 50% Personalized. Save the split.
-12. Mark **Bestsellers** as the **Control**. The control is the baseline every other variation is compared against.
+10. The split is already **Bestsellers 50% / Personalized 50%**, with **Bestsellers** as the **Control**, the baseline every other variation is compared against. Nothing to change; **Edit** is there if you ever want uneven splits.
 
 **Metrics**
 
-13. Metric source **LaunchDarkly**. Select **Recs engagement**. With one metric it's the primary automatically.
+11. Leave **Metric source** on **LaunchDarkly hosted**. Click **Select metrics or metric groups**, search for `Recs`, click **Recs engagement**, then **Done**. With one metric it's the primary automatically (that's the **Set as primary** column).
 
-**Statistical approach**
+**Statistical approach and success criteria**
 
-14. Choose **Bayesian** with the standard **90%** threshold. Bayesian analysis gives you a plain-language *probability that each variation is best*, and it's the approach LaunchDarkly recommends for samples under a thousand, which describes a workshop lab exactly.
-    <!-- VERIFY: label and default of the statistical-approach selector; threshold presets -->
+12. Change **Statistical approach** from **Frequentist** to **Bayesian**, and under **Threshold** click **90%** (the form defaults to 95%). Bayesian analysis gives you a plain-language *probability that each variation is best*, and it's the approach LaunchDarkly recommends for samples under a thousand, which describes a workshop lab exactly.
 
-15. Scroll to the top and click **Save**.
+13. Scroll to the top. The banner now reads **Experiment design is complete**; click **Save**. It changes to **Ready to start**.
 
 ![The experiment design](../assets/itr-03-experiment-design.png)
 

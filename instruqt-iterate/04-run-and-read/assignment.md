@@ -40,11 +40,10 @@ Experiments run in **iterations**: a block of time with one fixed configuration.
 
 In the [LaunchDarkly](#tab-0) tab, open your experiment from the **Experiments** list.
 
-1. Click **Start**. A "Start experiment" dialog appears.
-2. The flag is already on, so click **Start experiment**.
-   <!-- VERIFY: dialog contents; the "Toggle on flag" step is skipped because the flag is on -->
+1. Click **Start**. A **Start experiment** dialog explains that the experiment will begin serving the variations you specified and start recording results.
+2. Click **Start experiment**. The header changes to **Running · Iteration 1**, with the start time.
 
-That's it. Open the **recommendations-strategy** flag's **Targeting** tab for a second: the default rule now shows it's allocated by the experiment, 50/50.
+That's it. Open the **recommendations-strategy** flag's **Targeting** tab for a second: the default rule is now an **EXPERIMENT** block showing the traffic allocation, 50% Bestsellers / 50% Personalized, and a note that you can't edit the rule while the experiment runs.
 
 ![Starting the iteration](../assets/itr-04-start.png)
 
@@ -56,8 +55,7 @@ You're a shopper too. In the [ToggleWear](#tab-1) tab, refresh, and see which st
 
 # Read the results
 
-Open the experiment's **Results** tab. Give it a couple of minutes to fill in; this is the one place in the workshop where patience is part of the lesson.
-<!-- VERIFY: results latency with the exp traffic profile; what the table shows before the minimum sample is reached -->
+Open the experiment's **Results** tab. The **Exposures** count climbs right away; the table says **Results pending** until there are 100 exposures per treatment, and the numbers trail the traffic by a couple of minutes. This is the one place in the workshop where patience is part of the lesson.
 
 ![Reading the results](../assets/itr-04-results.png)
 

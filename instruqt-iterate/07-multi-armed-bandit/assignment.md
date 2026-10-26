@@ -42,10 +42,9 @@ A **multi-armed bandit** is an experiment that acts on its own results. It start
 
 # Build the bandit
 
-In the [LaunchDarkly](#tab-0) tab, open **Multi-armed bandits** in the left sidebar.
-<!-- VERIFY: sidebar entry name and location for Multi-armed bandits -->
+In the [LaunchDarkly](#tab-0) tab, open **Multi-armed bandits** (under **Experimentation** in the left sidebar).
 
-1. Click **Create** and choose **Multi-armed bandit**.
+1. Click **Create multi-armed bandit**. A short dialog asks for a name and a goal.
 2. Name it:
 
    ```
@@ -58,17 +57,13 @@ In the [LaunchDarkly](#tab-0) tab, open **Multi-armed bandits** in the left side
    Keep routing shoppers to whichever recommendation strategy is currently winning on engagement.
    ```
 
-4. Click **Create multi-armed bandit**. The **Design** tab opens.
-5. **Randomize by**: **user**.
-6. **Metric**: **Recs engagement**. Hover it to confirm the test environment is receiving events.
-7. **Flag or config**: **recommendations-strategy**.
-8. **Experiment audience**: the **default rule**.
-9. **Variation served to users outside this experiment**: **Personalized** (the current winner; nobody is outside, since you'll include everyone).
-10. Include **100%** of contexts.
-11. **Update frequency**: choose **1 hour**, the shortest allowed. This is how often the bandit re-reads the results and shifts the split.
-    <!-- VERIFY: the update-frequency options in the UI; the API accepts 1–24 hours (live play, 2026-10-20) -->
-12. Leave the starting **Variations split** equal.
-13. Scroll up and click **Save**, then click **Start** and **Start multi-armed bandit**.
+4. Click **Create**. The bandit's **Design** tab opens; its banner lists what's required: **Flag**, **Treatments**, **Metric**, **Update frequency**. The form will feel familiar after the experiment.
+5. Under **Flag or config**, click **Find a flag or config by name or key** and pick **Recommendations Strategy**. As before, that fills in the **Targeting rule** (the **Default Rule**), **Randomize by** (**user**), and the **Variations split** (50/50).
+6. Under **Audience allocation**, set **Variation served to user contexts outside this multi-armed bandit** to **Personalized** (the current winner; nobody is outside, since you'll include everyone) and keep **100%** of contexts in the bandit.
+7. **Update frequency**: type `1` in the **Every … hour(s)** box (it accepts 1 to 24, and defaults to 24). This is how often the bandit re-reads the results and shifts the split; the preview on the right updates to *re-allocated every 1 hour*.
+8. Under **Metric**, click **Find a metric by name**, search for `Recs`, click **Recs engagement**, then **Done**. (Mind the picker's **+ Create** button, which opens a new-metric dialog you don't need.)
+9. Leave the starting **Variations split** equal.
+10. Scroll up and click **Save**. The banner turns to **Ready to start**. Click **Start**, then **Start multi-armed bandit** in the dialog. The header reads **Running · Iteration 1** (reload the page if it doesn't update on its own).
 
 ![Designing the bandit](../assets/itr-07-mab-design.png)
 
@@ -77,9 +72,8 @@ In the [LaunchDarkly](#tab-0) tab, open **Multi-armed bandits** in the left side
 Open the bandit's **Results** tab.
 
 1. **Cumulative exposures** shows how many shoppers each variation has received over time. Right now it's two lines climbing together: the bandit starts with an even split.
-2. **Cumulative results** names the current **leading variation** and shows each variation's **probability to be best** and conversion rate. Within a couple of minutes of shopper traffic, Personalized takes the lead, just as it did in the experiment.
-3. On the flag's **Targeting** tab, the default rule now shows it's allocated by the bandit.
-   <!-- VERIFY: how the bandit's allocation is rendered on the Targeting tab and in the Results exposures chart -->
+2. **Key takeaways** says *Hang tight* until there's enough data, then names the variation most likely to be best. **Cumulative results** below it tags the **Leading variation** and shows each variation's **probability to be best**, conversion rate, conversions and sample size. Expect the first few minutes to wobble (with a few dozen shoppers a side, either strategy can lead for a while); as the samples build, Personalized pulls ahead, just as it did in the experiment. **Historical results** stays empty until the first hourly reallocation.
+3. On the flag's **Targeting** tab, the default rule is wrapped in a **MULTI-ARMED BANDIT** block showing the current traffic allocation, the same way the experiment showed up.
 
 ![The bandit's first results](../assets/itr-07-mab-results.png)
 
