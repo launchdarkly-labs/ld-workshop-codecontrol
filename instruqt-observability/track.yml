@@ -16,8 +16,8 @@ description: |-
   something breaks, and how to make the fix automatic.
 icon: https://launchdarkly.com/favicon-dark-mode.png
 tags:
-- codecontrol
 - feature-flags
+- codecontrol
 - observability
 owner: launchdarkly
 developers:
@@ -38,5 +38,5 @@ lab_config:
   hideStopButton: false
   default_layout: AssignmentRight
   default_layout_sidebar_size: 25
-checksum: "6776244215103551038"
+checksum: "2243265959226541976"
 enhanced_loading: false

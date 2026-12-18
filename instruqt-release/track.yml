@@ -13,8 +13,8 @@ description: |-
 icon: https://launchdarkly.com/favicon-dark-mode.png
 tags:
 - release
-- codecontrol
 - feature-flags
+- codecontrol
 owner: launchdarkly
 developers:
 - kcochran@launchdarkly.com
@@ -34,5 +34,5 @@ lab_config:
   hideStopButton: false
   default_layout: AssignmentRight
   default_layout_sidebar_size: 25
-checksum: "2140721575226633416"
+checksum: "16357698279967821961"
 enhanced_loading: false
