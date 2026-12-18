@@ -46,7 +46,7 @@ You'll create a "Beta Testers" segment, then re-point Otto's rule at it. Nothing
 
 Go to the [LaunchDarkly](#tab-0) tab.
 
-1. In the left sidebar, click **Segments**.
+1. In the left sidebar, under **Audiences**, click **Segments**.
 2. Click **Create segment**.
 3. For the name, enter:
 

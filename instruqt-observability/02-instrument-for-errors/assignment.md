@@ -170,7 +170,7 @@ You're not alone in there, either: the synthetic shoppers from the Release track
 
 # See it
 
-Back in the [LaunchDarkly](#tab-0) tab, expand **Telemetry** in the left sidebar and click **Errors**. Set the time picker at the top to **Last 15 minutes** so the list isn't dominated by history.
+Back in the [LaunchDarkly](#tab-0) tab, open **Explore** (under **Observability** in the left sidebar) and click its **Errors** tab. Set the time picker at the top to **Last 15 minutes** so the list isn't dominated by history.
 
 Within a minute or two, a new error appears, titled **'category'** (the message of the `KeyError`). Click it. The detail page shows the **Instance error body**, the **Instance metadata** (environment `Test`, service `togglewear`, and a long list of custom attributes, including the flag evaluation), a **Stacktrace** with the actual source lines pointing at `viewed["category"]` in `_recommend_personalized`, and, in the sidebar, first seen, last seen and users impacted.
 

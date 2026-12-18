@@ -65,7 +65,9 @@ Go to the [LaunchDarkly](#tab-0) tab and open **release-otto**'s targeting view.
 
 # Watch it ramp
 
-Stay on the flag's targeting view. The default rule is now wrapped in a **Release** banner ("progressively roll out from false to true by user") and tagged **In progress**. Under **Rollout**, the current step is highlighted with the split it's serving (`5% true · 95% false`) and the time the next step is due; the remaining steps are listed below it.
+Stay on the flag's targeting view. A **Release phase 1 of 1 · Releasing to Default rule** banner now sits at the top of the page, with a progress line through the steps (5%, 10%, 25%, 50%, 100%), the time passed and remaining, and a **Stop release** button you won't need.
+
+Scroll down to the rules. The default rule is now wrapped in a **Release** banner ("progressively roll out from false to true by user") and tagged **In progress**. Under **Rollout**, the current step is highlighted with the split it's serving (`5% true · 95% false`) and the time the next step is due; the remaining steps are listed below it.
 
 ![The ramp in progress](../assets/rel-07-ramp-progress.png)
 

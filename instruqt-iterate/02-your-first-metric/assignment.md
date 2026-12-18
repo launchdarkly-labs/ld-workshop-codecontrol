@@ -62,10 +62,10 @@ Now feed it. In the [ToggleWear](#tab-1) tab, click two or three items in the **
 
 # Create the metric
 
-Go to the [LaunchDarkly](#tab-0) tab and, under **Data** in the left sidebar, open **Metrics**.
+Go to the [LaunchDarkly](#tab-0) tab and, under **Measurement** in the left sidebar, open **Metrics**.
 
 1. Click **Create metric**. A dialog opens.
-2. Leave **Define metric using** on **LaunchDarkly hosted** and **Event kind** on **Custom**.
+2. Leave **Metric type** on **LaunchDarkly hosted** and **Event kind** on **Custom**.
 3. Click into **Event key** and start typing
 
    ```
@@ -74,7 +74,7 @@ Go to the [LaunchDarkly](#tab-0) tab and, under **Data** in the left sidebar, op
 
    The event you just wired shows up in the suggestions ("Seen less than a minute ago"); pick it. The **Preview event data** table fills with the clicks arriving, one row per shopper, and the health check badge at the bottom turns **Healthy**. If the suggestion doesn't appear, your paste isn't sending yet.
 
-4. Under **Metric definition**, change the aggregation from **Count** to **Occurrence (Percent)**. The definition now reads *Percent of user units that sent the event where higher is better*: the percentage of users who sent the event at least once, per **user**, more is better. Leave it exactly like that. More clicks is good.
+4. Under **Metric definition**, open the **Select** dropdown and choose **Occurrence (Percent)**. The definition now reads *Percent of user units that sent the event where higher is better*: the percentage of users who sent the event at least once, per **user**, more is better. Leave it exactly like that. More clicks is good.
 5. For **Metric name**, enter:
 
    ```
@@ -86,7 +86,7 @@ Go to the [LaunchDarkly](#tab-0) tab and, under **Data** in the left sidebar, op
 
 ![Creating the engagement metric](../assets/itr-02-create-metric.png)
 
-You land on the new metric's **Details** page: event key, the definition you just chose, metric type **Binary**, and *Units without events: included with a value of 0* (a shopper who never clicks counts as a no, which is what makes it a percentage). **Explore event** shows the raw `recs-engagement` events arriving, each tagged with a shopper. Nothing is being compared yet; there's no experiment. But the raw material is flowing.
+You land on the new metric's **Details** page: event key, the definition you just chose, and metric type **Binary**: each shopper either clicked or didn't, and a shopper who never clicks counts as a no, which is what makes it a percentage. **Explore event** shows the raw `recs-engagement` events arriving, each tagged with a shopper. Nothing is being compared yet; there's no experiment. But the raw material is flowing.
 
 # Why "percent of users" and not "number of clicks"
 

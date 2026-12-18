@@ -48,9 +48,9 @@ In the [LaunchDarkly](#tab-0) tab, open **recommendations-strategy**'s **Targeti
 
 1. Click the **default rule**'s **Edit** button, open its **Serve** dropdown and choose **Guarded rollout**. The panel picks the *other* variation, **Personalized**, as the **Target variation**.
 2. The **Healthy** badge next to the heading is the health check: the flag is receiving evaluations from `user` contexts, which has been true for a while thanks to the synthetic shoppers.
-3. Under **Metrics to monitor**, click **Select metrics or metric groups**, search for `HTTP error`, click **User HTTP error rate (OpenTelemetry)**, then **Done**.
+3. Under **Metrics to monitor**, click **Select metrics or metric groups**, search for `HTTP error`, click **User HTTP error rate (OpenTelemetry)**, then **Apply**.
 4. In the metric table that appears, check the **Automatic rollback** box. Without it the guard only notifies.
-5. Leave **Target by** on **user**; it must match the metric's analysis unit, which you read last lab. (You'll notice a `request` context kind in that list now; it comes from the instrumentation and isn't what the metric counts.) Change **Rollout duration** from **24 hours** to **1 hour**, the shortest preset.
+5. Leave **Target by** on **user**; it must match the metric's analysis unit, which you read last lab. Change **Rollout duration** from **24 hours** to **1 hour**, the shortest preset.
 6. Click **Review and save**, then **Save**.
 
 ![Guarding the Personalized release](../assets/obs-06-guarded-config.png)

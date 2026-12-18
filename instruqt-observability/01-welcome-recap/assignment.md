@@ -66,7 +66,7 @@ Everything you paste is copy-paste. The point is seeing how observability wires 
 # Look around
 
 1. [ToggleWear](#tab-1): scroll down to **Recommended for You**. Click a product card; the carousel doesn't change yet, because Bestsellers ignores what you viewed. Remember the **Rollout Tote**. It matters later.
-2. [LaunchDarkly](#tab-0): open the **Flags** list. Four flags: two from the Release track, two for the carousel. Open **recommendations-strategy** and note its two variations and the default rule serving **Bestsellers**. Then expand **Telemetry** in the left sidebar; its **Sessions**, **Errors**, **Logs**, **Traces** and **Alerts** pages are empty right now. They won't stay that way.
+2. [LaunchDarkly](#tab-0): open the **Flags** list. Four flags: two from the Release track, two for the carousel. Open **recommendations-strategy** and note its two variations and the default rule serving **Bestsellers**. Then, under **Observability** in the left sidebar, open **Explore**; its **Sessions**, **Errors**, **Logs** and **Traces** tabs are empty right now, and so is the **Alerts** page just below it. They won't stay that way. (If a **LaunchDarkly has a new navigation** notice greets you, click **Keep new navigation**; this track's instructions follow the new sidebar.)
 3. [Code Editor](#tab-2): the editor opens on the shop's source, nothing else. Open `server.py` and find `_recommend_personalized`. Spot the line that reads `viewed["category"]` with no guard. Don't fix it. That's the bug, and it's the whole plot.
 
 Click **Check**, then **Next**.

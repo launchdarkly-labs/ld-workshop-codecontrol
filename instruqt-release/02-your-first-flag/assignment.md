@@ -46,7 +46,7 @@ In this challenge you'll create that flag. No code yet; that's the next lab.
 
 Head to the [LaunchDarkly](#tab-0) tab. You're in your own sandbox project, created just for this session.
 
-1. In the left sidebar, click **Flags**.
+1. In the left sidebar, click **Flags** (under **Feature management**).
 2. Click **Create flag**.
 3. For the name, enter:
 

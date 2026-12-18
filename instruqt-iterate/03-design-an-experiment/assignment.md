@@ -66,8 +66,8 @@ In the [LaunchDarkly](#tab-0) tab, open **Experiments** in the left sidebar.
 
 **Audience allocation**
 
-7. **Variation served to user contexts outside this experiment** is already **Bestsellers**. Nobody is outside it (you'll include everyone), but the safe default is the right answer anyway.
-8. **Percent of user contexts in this experiment**: **100%**.
+7. **Percent of user contexts in this experiment**: **100%**.
+8. **Variation served to user contexts outside this experiment** is already **Bestsellers**. Nobody is outside it (you've included everyone), but the safe default is the right answer anyway.
 9. **Disable reshuffling** is checked by default. Leave it: once a shopper is assigned a variation, they keep it.
 
 **Variations split**
@@ -76,13 +76,13 @@ In the [LaunchDarkly](#tab-0) tab, open **Experiments** in the left sidebar.
 
 **Metrics**
 
-11. Leave **Metric source** on **LaunchDarkly hosted**. Click **Select metrics or metric groups**, search for `Recs`, click **Recs engagement**, then **Done**. With one metric it's the primary automatically (that's the **Set as primary** column).
+11. Leave **Metric source** on **LaunchDarkly hosted**. Click **Select metrics or metric groups**, search for `Recs`, click **Recs engagement**, then **Apply**. With one metric it's the primary automatically (that's the **Set as primary** column).
 
 **Statistical approach and success criteria**
 
 12. Change **Statistical approach** from **Frequentist** to **Bayesian**, and under **Threshold** click **90%** (the form defaults to 95%). Bayesian analysis gives you a plain-language *probability that each variation is best*, and it's the approach LaunchDarkly recommends for samples under a thousand, which describes a workshop lab exactly.
 
-13. Scroll to the top. The banner now reads **Experiment design is complete**; click **Save**. It changes to **Ready to start**.
+13. Scroll to the top. The banner now reads **Ready to start: Experiment design is complete**; click **Save** to keep it. (A **Start** button sits right beside it. Leave that for the next lab.)
 
 ![The experiment design](../assets/itr-03-experiment-design.png)
 

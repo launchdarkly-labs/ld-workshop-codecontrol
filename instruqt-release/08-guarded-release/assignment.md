@@ -43,7 +43,7 @@ This is exactly the situation the last lab warned you about: a change that *migh
 Three things were prepared for you while this challenge loaded — go look at each:
 
 1. **A new flag, `otto-style`** — in the [LaunchDarkly](#tab-0) tab, find it in the flags list. It's a multivariate flag with two variations, **Concise Otto** and **Chatty Otto**, currently serving Concise to everyone.
-2. **A metric, `otto-response-latency`** — under **Metrics** in the sidebar. A **metric** is a measurement your app reports to LaunchDarkly (a click, an error, a duration) so releases can be judged on data. This one tracks how many milliseconds Otto takes to answer, fed by a `track()` call in the server, and it counts *lower as better*.
+2. **A metric, `otto-response-latency`** — under **Measurement** in the left sidebar, click **Metrics**. A **metric** is a measurement your app reports to LaunchDarkly (a click, an error, a duration) so releases can be judged on data. This one tracks how many milliseconds Otto takes to answer, fed by a `track()` call in the server, and it counts *lower as better*.
 3. **The wiring** — in the [Code Editor](#tab-2), peek at `server.py`. The style paste block now evaluates `otto-style`, and the tracking block reports each response's latency:
 
    ```python
@@ -64,7 +64,7 @@ In the [LaunchDarkly](#tab-0) tab, open **otto-style**'s targeting view.
 
 1. Click the **default rule**'s **Edit** button. It serves **Concise Otto**.
 2. Open its **Serve** dropdown and choose **Guarded rollout**. The panel that unfolds already shows a **Healthy** badge (evaluations are flowing) and has picked the *other* variation, **Chatty Otto**, as the **Target variation** — the one being released.
-3. Under **Metrics to monitor**, click **Select metrics or metric groups**. In the picker, type `Otto` in the search box, click **Otto response latency**, then click **Done**. (Notice it says "Seen less than a minute ago": the `track()` events are already arriving.)
+3. Under **Metrics to monitor**, click **Select metrics or metric groups**. In the picker, type `Otto` in the search box, click **Otto response latency**, then click **Apply**. (Notice it says "Seen less than a minute ago": the `track()` events are already arriving.)
 4. The metric now sits in a small table with an **Auto rollback** column. Check its **Automatic rollback** box. This is the whole point — without it, a regression only *notifies* you.
 5. Leave **Target by** on **user**. Change **Rollout duration** from the default **24 hours** to **1 hour**, the shortest preset; that's four 15-minute steps (5%, 10%, 25%, 50%) before 100%. You won't wait that long: the guard decides as soon as the data does.
 6. Click **Review and save**, then **Save**.
@@ -87,7 +87,7 @@ python3 /opt/ld/codecontrol/traffic-generator/sabotage.py
 
 That floods the shop with shoppers. It fakes nothing — every request measures Chatty Otto's real slowness; more traffic just means the statistics converge in minutes instead of an afternoon.
 
-Then watch the flag page. When Release Guardian concludes the latency regression is real, it **rolls the release back on its own**: everyone returns to Concise Otto, and the rollout is marked as regressed and rolled back.
+Then watch the flag page (reload it now and then; the banner doesn't always refresh on its own). When Release Guardian concludes the latency regression is real, it **rolls the release back on its own**: everyone returns to Concise Otto, and the rollout is marked as regressed and rolled back.
 
 ![Regression detected and rolled back](../assets/rel-08-rolled-back.png)
 

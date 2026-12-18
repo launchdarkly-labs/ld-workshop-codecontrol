@@ -47,7 +47,7 @@ This lab you'll arm one, then release Personalized to 100% the plain way, and le
 In the [LaunchDarkly](#tab-0) tab, open **recommendations-strategy**'s **Targeting** tab. The banner from the last lab is still at the top ("Default rule rolled back automatically…"), and the default rule serves **Bestsellers**, where the guard left it. Nothing to stop or clean up.
 
 1. Under the **default rule**, click **+ Add adaptive trigger**. A dialog opens.
-2. Leave **Source** on **LaunchDarkly hosted metrics** and click **Select a metric**. It's the same metric picker you used for the guarded rollout: search for `HTTP error`, click **User HTTP error rate (OpenTelemetry)**, then **Done**.
+2. Leave **Source** on **LaunchDarkly hosted metrics** and click **Select a metric**. It's the same metric picker you used for the guarded rollout: search for `HTTP error` and click **User HTTP error rate (OpenTelemetry)**. A trigger takes one metric, so the picker closes as soon as you choose it.
 3. Under **Threshold**, leave **Type** on **Constant** and **Condition** on **Above**, and set **Alert threshold** to:
 
    ```
@@ -81,7 +81,7 @@ python3 /opt/ld/codecontrol/traffic-generator/sabotage.py --target recs
 Then watch two places:
 
 1. The flag's **Targeting** tab. When the trigger fires, the default rule flips itself back to **Bestsellers**; with a one-minute window and the shoppers at full tilt that takes a minute or two. Reload the tab to see it, and check the **Monitoring → Flag history** view: the change was made by the trigger, not by a person.
-2. **Telemetry → Alerts**. The alert is listed as **Recommendations Strategy: adaptive trigger (Bestsellers)** with status **Alerting**. Open it: the **Adaptive triggers** section spells out the action that ran ("recommendations-strategy will serve Bestsellers in Test"), and **Alert history** records when it fired.
+2. **Observability → Alerts** in the left sidebar. The alert is listed as **Recommendations Strategy: adaptive trigger (Bestsellers)** with status **Alerting**. Open it: the **Adaptive triggers** section spells out the action that ran ("recommendations-strategy will serve Bestsellers in Test"), and **Alert history** records when it fired.
 
 ![The trigger fired](../assets/obs-07-trigger-fired.png)
 
